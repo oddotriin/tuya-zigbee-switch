@@ -6247,3 +6247,31 @@ SWITCH_ZEMISMART_TS0601_6GANG:
   info: Needs pinout. Secondary MCU. 6-gang!
   threads: https://github.com/romasku/tuya-zigbee-switch/issues/209
   store: https://www.zemismart.com/products/tb26-6
+REMOTE_IHSENO_SWITCH_TS0044:
+  human_name: Tuya/Ihseno 4-gang scene switch
+  category: remote
+  power: CR2032
+  neutral: without
+  output: nothing
+  device_type: end_device
+  stock_model_name: TS0044
+  stock_manufacturer_name: _TZ3000_5tqxpine
+  stock_converter_manufacturer: Tuya
+  stock_converter_model: TS0044
+  override_z2m_device: null
+  tuya_module: ZT3L
+  mcu_family: Telink
+  mcu: TLSR8258
+  config_str: 5tqxpine;TS0044-IHS;SC2u;IC3;SD4u;ID7;SB5u;IB6;SA0u;IA1;BTD2;M;
+  alt_config_str: null
+  old_manufacturer_names: null
+  old_zb_models: null
+  stock_manufacturer_id: 4417
+  stock_image_type: 54179
+  firmware_image_type: 45731
+  build: yes
+  status: mostly_supported
+  info: in_progress
+  threads: null
+  store: https://www.aliexpress.com/item/1005007987753798.html
+  
