@@ -6455,10 +6455,10 @@ REMOTE_IHSENO_SWITCH_TS0044:
   stock_converter_manufacturer: Tuya
   stock_converter_model: TS0044
   override_z2m_device: null
-  tuya_module: ZT3L
+  tuya_module: none
   mcu_family: Telink
   mcu: TLSR8258
-  config_str: 5tqxpine;TS0044-IHS;SC2u;IC3i;SD4u;ID7i;SB5u;IB6i;SA0u;IA1i;BTD2;M;
+  config_str: 5tqxpine;TS0044-IHS;SC2u;IC3i;SD4u;ID7i;SB5u;IB6i;SA0u;IA1i;BTC4;M;
   alt_config_str: null
   old_manufacturer_names: null
   old_zb_models: null
@@ -6466,7 +6466,7 @@ REMOTE_IHSENO_SWITCH_TS0044:
   stock_image_type: 54179
   firmware_image_type: 47119
   build: yes
-  status: in_progress
-  info: Pinout from stock firmware, testing
+  status: fully_supported
+  info: Supported. 1MB flash, stock flash is write-protected (clear status register before wired flashing)
   threads: null
   store: https://www.aliexpress.com/item/1005007987753798.html
