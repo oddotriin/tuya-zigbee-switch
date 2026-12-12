@@ -6458,7 +6458,7 @@ REMOTE_IHSENO_SWITCH_TS0044:
   tuya_module: ZT3L
   mcu_family: Telink
   mcu: TLSR8258
-  config_str: 5tqxpine;TS0044-IHS;SC2u;IC3;SD4u;ID7;SB5u;IB6;SA0u;IA1;BTD2;M;
+  config_str: 5tqxpine;TS0044-IHS;SC2u;IC3i;SD4u;ID7i;SB5u;IB6i;SA0u;IA1i;BTD2;M;
   alt_config_str: null
   old_manufacturer_names: null
   old_zb_models: null
