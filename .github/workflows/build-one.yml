@@ -1,0 +1,50 @@
+name: Build single board
+
+on:
+  push:
+    branches:
+      - add-ts0044-5tqxpine
+  workflow_dispatch:
+    inputs:
+      board:
+        description: Board key from device_db.yaml
+        default: REMOTE_IHSENO_SWITCH_TS0044
+
+env:
+  BOARD: ${{ inputs.board || 'REMOTE_IHSENO_SWITCH_TS0044' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make python3 python3-venv yq unzip wget
+
+      - name: Install Telink SDK, toolchain and venv
+        run: make telink/tools/all setup_venv
+
+      - name: Build router and end_device
+        run: |
+          source .venv/bin/activate
+          BOARD=$BOARD DEVICE_TYPE=router make board/build
+          BOARD=$BOARD DEVICE_TYPE=end_device make board/build
+          ls -lR bin/router/$BOARD bin/end_device/${BOARD}_END_DEVICE
+
+      - name: Generate Z2M / ZHA converters
+        run: |
+          source .venv/bin/activate
+          make tools/update_converters || true
+          make tools/update_zha_quirk || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BOARD }}
+          path: |
+            bin/router/${{ env.BOARD }}
+            bin/end_device/${{ env.BOARD }}_END_DEVICE
+            zigbee2mqtt
+            zha
